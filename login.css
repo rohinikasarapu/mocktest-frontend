@@ -1,0 +1,297 @@
+/* =======================
+   RESET
+======================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+}
+
+/* =======================
+   ROOT
+======================= */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* =======================
+   HEADER
+======================= */
+.official-header {
+  background: #fff;
+  border-bottom: 3px solid #c0392b;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.college-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.error-text {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+.input-error {
+  border: 2px solid red !important;
+  background-color: #ffe6e6;
+} 
+.college-info img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =======================
+   NAVBAR
+======================= */
+.nav-strip {
+  background: #0A69B1;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.nav-strip-title {
+  color: #a8c4f0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.contact-btn {
+  background: transparent;
+  border: none;
+  color: #c8d8f0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 12px;
+}
+
+.contact-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.contact-btn .arrow {
+  margin-left: 5px;
+  font-size: 10px;
+}
+
+/* Dropdown */
+.contact-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #fff;
+  width: 260px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  overflow: hidden;
+  z-index: 100;
+}
+
+.contact-dropdown.open {
+  display: block;
+}
+
+.cd-header {
+  background: #0A69B1;
+  padding: 10px;
+}
+
+.cd-header p {
+  color: #fff;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* =======================
+   MAIN CONTAINER
+======================= */
+.main-body {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 16px;
+  background: linear-gradient(135deg, #e8eef8, #f4f7fc);
+}
+
+/* =======================
+   CARD
+======================= */
+.reg-card {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+  overflow: hidden;
+  animation: fadeUp 0.4s ease;
+}
+
+/* Top */
+.card-top {
+  background: #0A69B1;
+  padding: 20px;
+  color: #fff;
+}
+
+.card-top h2 {
+  font-size: 20px;
+}
+
+.card-top p {
+  font-size: 13px;
+  color: #d6e6ff;
+}
+
+/* Body */
+.card-body {
+  padding: 20px;
+}
+
+/* =======================
+   FORM
+======================= */
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  color: #333;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px;
+  border: 1.5px solid #d8e2f0;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.field input:focus {
+  border-color: #0A69B1;
+  box-shadow: 0 0 0 3px rgba(10,105,177,0.1);
+}
+
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 2px;  
+}
+
+.marks-hint {
+  font-size: 12px;
+  margin-top: -6px;   
+  margin-bottom: 8px;
+  color: #555;
+}
+
+/* =======================
+   BRANCHES
+======================= */
+.branches-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px;
+  border: 1.5px solid #d8e2f0;
+  border-radius: 10px;
+  background: #fafbfd;
+}
+
+.branches-box label {
+  font-size: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.branches-box input {
+  accent-color: #0A69B1;
+}
+
+/* =======================
+   BUTTON
+======================= */
+.btn-main {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #0A69B1;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(10,105,177,0.3);
+}
+
+/* =======================
+   FOOTER
+======================= */
+.footer-strip {
+  background: #0A69B1;
+  text-align: center;
+  padding: 10px;
+}
+
+.footer-strip p {
+  font-size: 11px;
+  color: #cfe2ff;
+}
+
+/* =======================
+   ANIMATION
+======================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

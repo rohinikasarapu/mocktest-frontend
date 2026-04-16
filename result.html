@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Result</title>
+
+<style>
+body{
+  font-family:Arial;
+  background:#f4f7fb;
+  text-align:center;
+  padding:50px;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  width:400px;
+  margin:auto;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+  color:#2c5aa0;
+}
+
+.name{
+  font-size:20px;
+  margin-bottom:10px;
+  color:#444;
+}
+
+.score{
+  font-size:40px;
+  color:#22c55e;
+  margin:20px 0;
+}
+
+.row{
+  margin:8px 0;
+  font-size:18px;
+}
+
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  background:#2563eb;
+  color:white;
+  border-radius:5px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Your Result</h2>
+
+  <div class="name" id="name"></div>
+
+  <div class="score" id="score"></div>
+
+  <div class="row">Total Questions: <span id="total"></span></div>
+  <div class="row">Attempted: <span id="attempted"></span></div>
+  <div class="row">Correct: <span id="correct"></span></div>
+  <div class="row">Wrong: <span id="wrong"></span></div>
+  <div class="row">Unattempted: <span id="unattempted"></span></div>
+  <div class="row">Accuracy: <span id="accuracy"></span></div>
+
+  <button onclick="goHome()">Go Home</button>
+</div>
+
+<script>
+
+const result = JSON.parse(localStorage.getItem("result"));
+
+// 🔥 SAFETY CHECK
+if(!result){
+  alert("No result found!");
+  window.location.href = "login.html";
+}
+
+// ✅ DISPLAY
+document.getElementById("name").innerText =
+  "Student: " + result.student;
+
+document.getElementById("score").innerText =
+  result.score + " / 160";
+
+document.getElementById("total").innerText = 160;
+
+document.getElementById("attempted").innerText = result.attempted;
+document.getElementById("correct").innerText = result.correct;
+document.getElementById("wrong").innerText = result.wrong;
+document.getElementById("unattempted").innerText = result.unattempted;
+document.getElementById("accuracy").innerText = result.accuracy;
+
+function goHome(){
+  window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

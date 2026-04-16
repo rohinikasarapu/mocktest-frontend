@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>EAMCET Mock Test</title>
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI", Arial;
+  background:#f4f7fb;
+}
+
+/* HEADER */
+.header{
+  background:#2c5aa0;
+  color:white;
+  padding:10px 20px;
+  display:flex;
+  justify-content:space-between;
+}
+
+/* SECTIONS */
+.sections{
+  display:flex;
+  gap:8px;
+  padding:10px;
+  background:#eef3f8;
+}
+.section-btn{
+  padding:6px 14px;
+  border:none;
+  background:#e0e7ff;
+  cursor:pointer;
+}
+.section-btn.active{
+  background:#2563eb;
+  color:white;
+}
+
+/* MAIN */
+.container{
+  display:flex;
+  height:calc(100vh - 140px);
+}
+
+/* LEFT */
+.left{
+  flex:3;
+  padding:20px;
+  overflow:auto;
+  position:relative;
+
+  background-image:url('https://upload.wikimedia.org/wikipedia/commons/a/ae/Vignan_logo.png');
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:250px;
+}
+ .question-img {
+      display: block;
+      margin: 15px auto;
+      max-width: 750px;
+      width: 100%;
+    }
+
+.left::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255,0.85);
+  z-index:0;
+}
+
+.left *{
+  position:relative;
+  z-index:1;
+}
+
+/* OPTIONS */
+.option{
+  padding:10px;
+  margin:8px 0;
+  border:1px solid #ccc;
+  cursor:pointer;
+  background:white;
+}
+.option.selected{
+  background:#3b82f6;
+  color:white;
+}
+
+/* RIGHT */
+.right{
+  flex:1;
+  background:#d9e6f2;
+  padding:12px;
+}
+
+/* STATUS GRID */
+.status-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px 20px;
+  margin-bottom:15px;
+}
+.status-grid div{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* HEX */
+.hex{
+  min-width:60px;
+  text-align:center;
+  padding:8px 12px;
+  color:white;
+  font-weight:bold;
+  clip-path: polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);
+}
+
+.green{background:#22c55e;}
+.red{background:#ef4444;}
+.gray{background:#d1d5db;color:black;}
+.purple{background:#7e22ce;}
+.mix{background:linear-gradient(45deg,#22c55e,#9333ea);}
+
+/* SECTION TITLE */
+.section-title{
+  background:#2c5aa0;
+  color:white;
+  padding:5px;
+  margin-top:10px;
+}
+
+/* PALETTE */
+.palette{
+  height:250px;
+  overflow-y:auto;
+}
+#nav{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:6px;
+}
+.qbtn{
+  height:38px;
+  border:1px solid #aaa;
+  background:#e5e7eb;
+  cursor:pointer;
+}
+.qbtn.answered{background:#22c55e;color:white;}
+.qbtn.review{background:#9333ea;color:white;}
+.qbtn.not-answered{background:#ef4444;color:white;}
+.qbtn.mix{background:linear-gradient(45deg,#22c55e,#9333ea);color:white;}
+.qbtn.current{border:3px solid #2563eb;}
+
+/* POPUP */
+#popup{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.popup-box{
+  background:white;
+  padding:30px;
+  border-radius:10px;
+  text-align:center;
+}
+
+.popup-box button{
+  display:block;
+  margin:15px auto 0;   /* centers horizontally */
+  padding:8px 20px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  background:#f1f5f9;
+  cursor:pointer;
+}
+
+/* BOTTOM BAR */
+.bottom-bar{
+  position:fixed;
+  bottom:0;
+  width:98%;
+  background:#f1f5f9;
+  border-top:1px solid #ccc;
+  padding:5px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* LEFT BUTTONS */
+.left-actions{
+  display:flex;
+  gap:10px;
+}
+
+.left-actions button{
+  padding:8px 14px;
+  border:1px solid #ccc;
+  background:#f8fafc;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* RIGHT BUTTONS */
+.right-actions{
+  display:flex;
+  gap:90px;
+}
+
+.save-next-main{
+  background:#3b82f6;
+  color:white;
+  border:none;
+  padding:10px 25px;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.submit-main{
+  background:#38bdf8;
+  color:white;
+  border:none;
+  padding:10px 50px;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.submit-main.disabled{
+  background:#9ca3af;
+  cursor:not-allowed;
+}
+</style>
+</head>
+
+<body onload="loadQuestionsFromDB()">
+
+<div class="header">
+  <b>AP EAMCET Mock Test</b>
+  <span id="timer">03:00:00</span>
+</div>
+
+<div class="sections">
+  <button class="section-btn active" onclick="changeSection('physics',this)">Physics</button>
+  <button class="section-btn" onclick="changeSection('chemistry',this)">Chemistry</button>
+  <button class="section-btn" onclick="changeSection('maths',this)">Maths</button>
+</div>
+
+<div class="container">
+
+<div class="left">
+  <div id="question"></div>
+  <div id="options"></div>
+</div>
+
+<div class="right">
+
+  <div class="status-grid">
+    <div><span class="hex green" id="ans">0</span> Answered</div>
+    <div><span class="hex red" id="notAnswered">0</span> Not Answered</div>
+    <div><span class="hex gray" id="notVisited">0</span> Not Visited</div>
+    <div><span class="hex purple" id="rev">0</span> Review</div>
+    <div><span class="hex mix" id="mixCount">0</span> Ans+Review</div>
+  </div>
+
+  <div class="section-title" id="sectionTitle">Section : PHYSICS</div>
+
+  <div class="palette">
+    <div id="nav"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar">
+
+  <div class="left-actions">
+   <button onclick="markReviewNext()">Marked for Review & Next</button>
+
+<button onclick="saveMarkReview()">Save & Mark For Review</button>
+
+<button onclick="clearAnswer()">Clear</button>
+  </div>
+
+  <div class="right-actions">
+    <button onclick="saveNext()" class="save-next-main">Save & Next</button>
+    <button id="submitBtn" class="submit-main disabled" disabled>Submit</button>
+  </div>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup">
+  <div class="popup-box">
+    <h2>✅ Test Submitted</h2>
+    <button onclick="goNext()">Next</button>
+  </div>
+</div>
+
+<script>
+
+let current=0,currentSection="physics";
+let examEnded=false;
+let isSubmitting = false;
+
+let questions={physics:[],chemistry:[],maths:[]};
+let startIndex={physics:1,chemistry:41,maths:81};
+let answers = JSON.parse(localStorage.getItem("answers")) || {
+  physics:[],
+  chemistry:[],
+  maths:[]
+};
+
+let review={physics:[],chemistry:[],maths:[]};
+let visited={physics:[],chemistry:[],maths:[]};
+
+/* LOAD QUESTIONS */
+function loadQuestionsFromDB(){
+ fetch("http://192.168.137.139:5000/questions")
+  .then(res=>res.json())
+  .then(data=>{
+
+   data.sort((a,b)=>a.qNo-b.qNo);
+
+   data.forEach(q=>{
+    let obj={q:q.question,img:q.image,options:q.options};
+
+    if(q.subject==="physics")questions.physics.push(obj);
+    if(q.subject==="chemistry")questions.chemistry.push(obj);
+    if(q.subject==="maths")questions.maths.push(obj);
+   });
+
+   loadQuestion();
+   startTimer();  // Start timer after questions are loaded
+  });
+}
+
+
+
+/* LOAD QUESTION */
+function loadQuestion(){
+
+ visited[currentSection][current]=true;
+
+ let q=questions[currentSection][current];
+ let qNo=startIndex[currentSection]+current;
+
+ let html=qNo+". "+(q.q||"");
+
+ if(q.img) html+=`<br><img src="${q.img}" class="question-img">`;
+
+ document.getElementById("question").innerHTML=html;
+
+ let labels=["A","B","C","D"];
+
+ let opt="";
+ q.options.forEach((o,i)=>{
+  let sel=answers[currentSection][current]===i?"selected":"";
+  opt+=`<div class="option ${sel}" onclick="select(${i})">
+          <b>${labels[i]}.</b> ${o}
+        </div>`;
+ });
+
+ document.getElementById("options").innerHTML=opt;
+
+ loadNav();
+ updateNav();
+ updateStats();
+}
+
+/* SELECT */
+function select(i){
+ answers[currentSection][current]=i;
+ review[currentSection][current]=false;
+ loadQuestion();
+ 
+}
+
+/* SAVE & NEXT (🔥 FIXED) */
+function saveNext(){
+ if(current < questions[currentSection].length - 1){
+  current++;
+  loadQuestion();
+ }else{
+  alert("Last Question");
+ }
+}
+function saveMarkReview(){
+
+  if(answers[currentSection][current] !== undefined){
+    review[currentSection][current] = true;  // mark review
+  }
+
+  if(current < questions[currentSection].length - 1){
+    current++;
+    loadQuestion();
+  }
+}
+function markReviewNext(){
+
+  review[currentSection][current] = true; // even if not answered
+
+  if(current < questions[currentSection].length - 1){
+    current++;
+    loadQuestion();
+  }
+}
+function clearAnswer(){
+
+  answers[currentSection][current] = undefined;  // remove answer
+  review[currentSection][current] = false;
+
+  loadQuestion(); // refresh UI
+}
+/* NAV */
+function loadNav(){
+ let nav="";
+ questions[currentSection].forEach((_,i)=>{
+  nav+=`<button class="qbtn" onclick="go(${i})">${startIndex[currentSection]+i}</button>`;
+ });
+ document.getElementById("nav").innerHTML=nav;
+}
+
+function updateNav(){
+ questions[currentSection].forEach((_,i)=>{
+  let btn=document.querySelectorAll(".qbtn")[i];
+  btn.className="qbtn";
+
+  let a=answers[currentSection][i];
+  let r=review[currentSection][i];
+
+  if(a!==undefined && r) btn.classList.add("mix");
+  else if(r) btn.classList.add("review");
+  else if(a!==undefined) btn.classList.add("answered");
+  else if(visited[currentSection][i]) btn.classList.add("not-answered");
+
+  if(i===current) btn.classList.add("current");
+ });
+}
+
+/* CHANGE SECTION */
+function changeSection(section, btn){
+
+ currentSection = section;
+ current = 0;
+
+ document.querySelectorAll(".section-btn").forEach(b=>{
+  b.classList.remove("active");
+ });
+ btn.classList.add("active");
+
+ document.getElementById("sectionTitle").innerText =
+  "Section : " + section.toUpperCase();
+
+ loadQuestion();
+}
+
+/* STATS */
+function updateStats(){
+ let ans=0,rev=0,notAns=0,notVisited=0,mix=0;
+
+ questions[currentSection].forEach((_,i)=>{
+  let a=answers[currentSection][i];
+  let r=review[currentSection][i];
+
+  if(a!==undefined && r) mix++;
+  else if(r) rev++;
+  else if(a!==undefined) ans++;
+  else if(visited[currentSection][i]) notAns++;
+  else notVisited++;
+ });
+
+ document.getElementById("ans").innerText=ans;
+ document.getElementById("rev").innerText=rev;
+ document.getElementById("notAnswered").innerText=notAns;
+ document.getElementById("notVisited").innerText=notVisited;
+ document.getElementById("mixCount").innerText=mix;
+}
+
+/* GO */
+function go(i){
+ current=i;
+ loadQuestion();
+}
+
+/* 🔥 FINAL ANSWER COLLECTION (FIXED) */
+function getAllAnswers(){
+
+ let arr = [];
+
+ Object.keys(questions).forEach(section => {
+
+  questions[section].forEach((q, i) => {
+
+   arr.push({
+    qNo: startIndex[section] + i,
+    marked: answers[section][i] !== undefined
+      ? answers[section][i] + 1
+      : 0
+   });
+
+  });
+
+ });
+
+ return arr;
+}
+async function loginUser(){
+
+  const data = {
+    fullname: document.getElementById("fullname").value,
+    mobile: document.getElementById("mobile").value,
+    collegename: document.getElementById("college").value
+  };
+
+  console.log("Sending:", data);
+
+  const res = await fetch("http://192.168.137.139:5000/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  });
+
+  const result = await res.json();
+
+  localStorage.setItem("userId", result.userId);
+
+  window.location.href = "test.html";
+}async function addQuestion(){
+
+  const data = {
+    qNo: 1,
+    question: "What is 2+2?",
+    options: ["1","2","3","4"],
+    answer: 4,
+    subject: "maths",
+    image: ""
+  };
+
+  const res = await fetch("http://192.168.137.139:5000/add-question", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  });
+
+  console.log(await res.text());
+}
+/* SUBMIT */
+async function submitTest(){
+
+  isSubmitting=true;
+ const studentId=localStorage.getItem("userId");
+ const finalAnswers=getAllAnswers();
+
+ const res=await fetch("http://192.168.137.139:5000/submit",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({studentId,answers:finalAnswers})
+ });
+
+ const result=await res.json();
+
+ localStorage.setItem("result",JSON.stringify(result));
+ window.location.href="result.html";
+}
+
+/* TIMER */// ⏱️ LOAD TIME (VERY IMPORTANT)
+let savedTime = localStorage.getItem("timeLeft");
+
+let time = savedTime ? Number(savedTime) : 30; // 3 minutes
+
+// ⏱️ TIMER START
+function startTimer(){
+
+  let timer = setInterval(async () => {
+
+    if (time <= 0) {
+      clearInterval(timer);
+
+      document.getElementById("timer").innerText = "00:00:00";
+
+      localStorage.removeItem("timeLeft");
+
+       submitTest();
+      return;
+    }
+
+    let h = Math.floor(time / 3600);
+    let m = Math.floor((time % 3600) / 60);
+    let s = time % 60;
+
+    document.getElementById("timer").innerText =
+      `${h<10?"0":""}${h}:${m<10?"0":""}${m}:${s<10?"0":""}${s}`;
+
+    time--;
+
+    // 🔥 SAVE EVERY SECOND
+    localStorage.setItem("timeLeft", time);
+
+  }, 1000);
+}
+
+/* START */
+
+window.onload = function(){
+  loadQuestionsFromDB();
+
+  window.addEventListener("beforeunload", function (e) {
+  if (isSubmitting) return;
+    e.preventDefault();
+  e.returnValue = "";
+});
+};
+
+</script>
+</body>
+</html>
